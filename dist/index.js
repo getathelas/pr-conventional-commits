@@ -95,10 +95,12 @@ async function run() {
 }
 
 function parseConventionalCommit(pr) {
+	console.log(`pr.title = ${pr.title}`)
     const titleAst = parser.sync(pr.title.trimStart(), {
         headerPattern: /^(\w*)(?:\((.*?)\))?!?: (.*)$/,
         breakingHeaderPattern: /^(\w*)(?:\((.*?)\))?!: (.*)$/
     });
+	console.log(`titleAst = ${JSON.stringify(titleAst)}`)
     const cc = {
         type: titleAst.type ? titleAst.type : '',
         scope: titleAst.scope ? titleAst.scope : '',
